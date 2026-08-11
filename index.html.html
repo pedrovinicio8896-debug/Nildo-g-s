@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nildo Gás | Gás de Cozinha e Entrega Rápida</title>
+<meta name="description" content="Nildo Gás — peça seu gás de cozinha de forma rápida e prática. Retirada na portaria por R$ 105, entrega à vista por R$ 110 ou cartão por R$ 115. Fale pelo WhatsApp.">
+<meta name="keywords" content="Nildo Gás, gás de cozinha, comprar gás, pedir gás, entrega de gás, distribuidora de gás, gás perto de mim, gás no Centro, gás Rua Castro Alves">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#C81D25;
+    --red-dark:#7E0F14;
+    --red-mid:#9E1319;
+    --ink:#181310;
+    --ink-soft:#2A211D;
+    --paper:#FBF7F2;
+    --cream:#F0E7DC;
+    --line:#E4D8C8;
+    --flame:#E8A33D;
+    --white:#FFFFFF;
+    --shadow: 0 20px 45px -20px rgba(24,19,16,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'IBM Plex Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    letter-spacing:0.01em;
+    line-height:0.95;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  @media(min-width:900px){.wrap{padding:0 40px;}}
+
+  /* Hazard stripe divider - signature element */
+  .hazard{
+    height:14px;
+    background:repeating-linear-gradient(135deg, var(--red) 0 18px, var(--white) 18px 36px);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+  }
+  @media(min-width:900px){.hazard{height:18px;}}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(24,19,16,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .headbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    max-width:1180px; margin:0 auto;
+  }
+  @media(min-width:900px){.headbar{padding:16px 40px;}}
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    color:var(--white);
+  }
+  .logo-mark{
+    width:38px; height:38px; border-radius:9px;
+    background:linear-gradient(155deg, var(--red) 0%, var(--red-dark) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900; font-size:20px; color:var(--white);
+    flex-shrink:0;
+    box-shadow:0 6px 16px -6px rgba(200,29,37,0.7);
+  }
+  .logo-text{font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:22px; letter-spacing:0.02em; text-transform:uppercase;}
+  .logo-text span{color:var(--red);}
+  nav{display:none; gap:28px; font-size:14px; font-weight:500; color:rgba(255,255,255,0.85);}
+  @media(min-width:900px){nav{display:flex;}}
+  nav a{position:relative; padding:6px 0; transition:color .2s;}
+  nav a:hover{color:var(--white);}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--red);transition:width .25s;}
+  nav a:hover::after{width:100%;}
+  .head-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--red); color:var(--white);
+    padding:10px 18px; border-radius:8px;
+    font-weight:600; font-size:13.5px;
+    transition:transform .2s, background .2s;
+    white-space:nowrap;
+  }
+  .head-cta:hover{background:var(--red-dark); transform:translateY(-1px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; align-items:flex-end;
+    padding-top:90px;
+    background:
+      linear-gradient(100deg, rgba(15,10,8,0.94) 0%, rgba(15,10,8,0.78) 38%, rgba(20,13,10,0.35) 68%, rgba(20,13,10,0.55) 100%),
+      url('https://images.unsplash.com/photo-1762060853391-965cc3b31ce1?fm=jpg&q=80&w=2000&auto=format&fit=crop') center 60%/cover no-repeat;
+  }
+  .hero-inner{padding:60px 0 56px; position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--flame); font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    margin-bottom:18px; font-weight:600;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--flame);}
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(2.6rem, 8vw, 5rem);
+    max-width:900px;
+  }
+  .hero h1 em{font-style:normal; color:var(--red); -webkit-text-stroke:0; }
+  .hero p.sub{
+    color:rgba(255,255,255,0.82);
+    font-size:clamp(1rem,2.4vw,1.2rem);
+    max-width:520px; margin:22px 0 34px;
+    font-weight:400; line-height:1.55;
+  }
+  .btn-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 26px; border-radius:9px;
+    font-weight:700; font-size:15px; letter-spacing:0.01em;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border:2px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--red); color:var(--white);
+    box-shadow:0 14px 30px -12px rgba(200,29,37,0.65);
+  }
+  .btn-primary:hover{background:var(--red-dark); transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent; color:var(--white); border-color:rgba(255,255,255,0.55);
+  }
+  .btn-outline:hover{border-color:var(--white); background:rgba(255,255,255,0.08); transform:translateY(-2px);}
+  .btn svg{width:19px; height:19px; flex-shrink:0;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec{padding:88px 0;}
+  .sec-head{max-width:640px; margin-bottom:52px;}
+  .sec-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--red);
+    font-weight:600; display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .sec-eyebrow::before{content:"";width:22px;height:2px;background:var(--red);}
+  .sec h2{font-size:clamp(2rem,5vw,2.9rem); color:var(--ink);}
+  .sec p.lead{margin-top:16px; font-size:16.5px; color:#5b5049; line-height:1.6;}
+
+  /* ---------- PRICES (signature tag cards) ---------- */
+  .prices{background:var(--cream);}
+  .price-grid{
+    display:grid; grid-template-columns:1fr; gap:34px;
+  }
+  @media(min-width:820px){.price-grid{grid-template-columns:repeat(3,1fr); gap:28px;}}
+  .tag-card{
+    position:relative;
+    background:var(--white);
+    border-radius:4px;
+    padding:38px 28px 30px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .tag-card:hover{transform:translateY(-6px); box-shadow:0 28px 55px -22px rgba(24,19,16,0.4);}
+  .tag-card::before{ /* punch hole */
+    content:"";
+    position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    width:26px; height:26px; border-radius:50%;
+    background:var(--cream);
+    border:1px solid var(--line);
+  }
+  .tag-card::after{ /* perforation line */
+    content:"";
+    position:absolute; top:14px; left:16px; right:16px; height:0;
+    border-top:2px dashed var(--line);
+  }
+  .tag-card.featured{
+    background:var(--ink); border-color:var(--ink);
+  }
+  .tag-card.featured::before{background:var(--cream); border-color:var(--ink);}
+  .tag-card.featured::after{border-top-color:rgba(255,255,255,0.2);}
+  .tag-label{
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:#8a7d70; font-weight:600;
+  }
+  .tag-card.featured .tag-label{color:rgba(255,255,255,0.55);}
+  .tag-name{font-size:1.35rem; margin:8px 0 20px; color:var(--ink); font-weight:800; text-transform:uppercase; font-family:'Big Shoulders Display', sans-serif; line-height:1.05;}
+  .tag-card.featured .tag-name{color:var(--white);}
+  .tag-price{
+    font-family:'IBM Plex Mono', monospace; font-weight:700;
+    font-size:3rem; color:var(--red); line-height:1;
+    display:flex; align-items:baseline; gap:4px;
+  }
+  .tag-card.featured .tag-price{color:var(--flame);}
+  .tag-price small{font-size:1rem; font-weight:600; color:#a89a8c;}
+  .tag-desc{margin:18px 0 26px; font-size:14.5px; color:#5b5049; line-height:1.55;}
+  .tag-card.featured .tag-desc{color:rgba(255,255,255,0.72);}
+  .tag-badge{
+    position:absolute; top:20px; right:20px;
+    background:var(--red); color:var(--white);
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; font-weight:700;
+    padding:5px 10px; border-radius:20px; letter-spacing:0.06em;
+  }
+  .tag-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:14px; border-radius:7px;
+    background:var(--ink); color:var(--white);
+    font-weight:700; font-size:14px;
+    transition:background .2s, transform .2s;
+  }
+  .tag-btn:hover{background:var(--red); transform:translateY(-2px);}
+  .tag-card.featured .tag-btn{background:var(--red);}
+  .tag-card.featured .tag-btn:hover{background:var(--red-dark);}
+  .tag-btn svg{width:17px; height:17px;}
+  .price-note{
+    margin-top:36px; text-align:center; color:#7a6d5f; font-size:13.5px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- WHY ---------- */
+  .why{background:var(--ink); color:var(--white);}
+  .why .sec-head p.lead{color:rgba(255,255,255,0.65);}
+  .why h2{color:var(--white);}
+  .feat-grid{display:grid; grid-template-columns:1fr; gap:2px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.08);}
+  @media(min-width:640px){.feat-grid{grid-template-columns:1fr 1fr;}}
+  @media(min-width:980px){.feat-grid{grid-template-columns:repeat(3,1fr);}}
+  .feat{
+    background:var(--ink); padding:34px 28px;
+    transition:background .25s;
+  }
+  .feat:hover{background:var(--ink-soft);}
+  .feat-icon{
+    width:46px; height:46px; border-radius:10px;
+    background:rgba(200,29,37,0.15); border:1px solid rgba(200,29,37,0.35);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .feat-icon svg{width:23px; height:23px; stroke:var(--red);}
+  .feat h3{font-size:1.2rem; text-transform:none; font-weight:700; letter-spacing:0; margin-bottom:8px; font-family:'IBM Plex Sans',sans-serif;}
+  .feat p{margin:0; font-size:14.5px; color:rgba(255,255,255,0.6); line-height:1.55;}
+
+  /* ---------- HOW TO ORDER ---------- */
+  .how{background:var(--paper);}
+  .steps{
+    display:grid; grid-template-columns:1fr; gap:0; position:relative;
+    counter-reset:step;
+  }
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr); gap:28px;}}
+  .step{
+    position:relative; padding:0 0 0 0; margin-bottom:36px;
+  }
+  @media(min-width:860px){.step{margin-bottom:0;}}
+  .step-num{
+    font-family:'Big Shoulders Display', sans-serif; font-weight:900;
+    font-size:4.2rem; color:var(--cream); -webkit-text-stroke:2px var(--red);
+    color:transparent; line-height:1; margin-bottom:6px;
+  }
+  .step h3{
+    font-family:'IBM Plex Sans', sans-serif; text-transform:none; letter-spacing:0;
+    font-size:1.18rem; font-weight:700; margin-bottom:10px; color:var(--ink);
+  }
+  .step p{color:#5b5049; font-size:14.5px; line-height:1.6; margin:0;}
+  .how-cta{margin-top:56px; text-align:center;}
+  .how-cta .btn{margin:0 auto;}
+
+  /* ---------- LOCATION ---------- */
+  .loc{background:var(--cream);}
+  .loc-grid{display:grid; grid-template-columns:1fr; gap:32px;}
+  @media(min-width:900px){.loc-grid{grid-template-columns:1fr 1.15fr;}}
+  .loc-card{
+    background:var(--white); border-radius:6px; border:1px solid var(--line);
+    padding:34px; box-shadow:var(--shadow);
+  }
+  .loc-card .tag-label{margin-top:0;}
+  .loc-addr{
+    font-family:'Big Shoulders Display', sans-serif; font-weight:800;
+    font-size:1.7rem; color:var(--ink); text-transform:uppercase; margin:14px 0 6px;
+    line-height:1.1;
+  }
+  .loc-ref{color:#7a6d5f; font-size:14.5px; margin-bottom:26px;}
+  .loc-map-wrap{
+    border-radius:6px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:var(--shadow); min-height:320px;
+  }
+  .loc-map-wrap iframe{width:100%; height:100%; min-height:320px; border:0; display:block;}
+  .hours-block{
+    margin:26px 0 28px; padding:18px 20px;
+    background:var(--cream); border:1px solid var(--line); border-radius:6px;
+  }
+  .hours-row{
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:14px; padding:7px 0; color:#4a4038;
+    border-bottom:1px dashed var(--line);
+  }
+  .hours-row:last-child{border-bottom:0;}
+  .hours-row span:first-child{font-weight:600; color:var(--ink);}
+  .hours-row .mono{font-family:'IBM Plex Mono', monospace; color:var(--red); font-weight:600;}
+
+  /* ---------- TRUST ---------- */
+  .trust{
+    position:relative; color:var(--white);
+    background:
+      linear-gradient(100deg, rgba(15,10,8,0.92) 10%, rgba(15,10,8,0.55) 60%, rgba(15,10,8,0.82) 100%),
+      url('https://images.unsplash.com/photo-1711114474566-7507ed4d6716?fm=jpg&q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+    padding:100px 0;
+  }
+  .trust h2{color:var(--white); font-size:clamp(1.9rem,5vw,2.7rem); max-width:640px;}
+  .trust p{max-width:480px; margin:20px 0 32px; color:rgba(255,255,255,0.78); font-size:16px; line-height:1.6;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{
+    background:linear-gradient(120deg, var(--red) 0%, var(--red-dark) 100%);
+    color:var(--white); text-align:center; padding:90px 0;
+  }
+  .final h2{font-size:clamp(2.1rem,6vw,3.4rem); color:var(--white);}
+  .final p{color:rgba(255,255,255,0.85); font-size:16.5px; margin:16px 0 34px;}
+  .final .btn-primary{background:var(--ink);}
+  .final .btn-primary:hover{background:#000;}
+  .final-num{
+    margin-top:22px; font-family:'IBM Plex Mono', monospace; font-size:14px;
+    color:rgba(255,255,255,0.85); letter-spacing:0.05em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(255,255,255,0.7); padding:64px 0 28px;}
+  .foot-grid{display:grid; grid-template-columns:1fr; gap:40px;}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr;}}
+  .foot-brand .logo-text{color:var(--white);}
+  .foot-brand p{margin:16px 0 0; font-size:14px; line-height:1.6; max-width:320px; color:rgba(255,255,255,0.55);}
+  .foot-col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; color:rgba(255,255,255,0.45); margin:0 0 16px; font-weight:600;
+  }
+  .foot-col a{display:block; font-size:14.5px; color:rgba(255,255,255,0.75); margin-bottom:11px; transition:color .2s;}
+  .foot-col a:hover{color:var(--red);}
+  .foot-bottom{
+    margin-top:52px; padding-top:26px; border-top:1px solid rgba(255,255,255,0.08);
+    font-size:12.5px; color:rgba(255,255,255,0.4); text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .float-wa{
+    position:fixed; bottom:22px; right:22px; z-index:200;
+    width:60px; height:60px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px -6px rgba(0,0,0,0.45);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .float-wa svg{width:30px; height:30px; fill:var(--white);}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 10px 26px -6px rgba(0,0,0,0.45), 0 0 0 0 rgba(37,211,102,0.5);}
+    50%{box-shadow:0 10px 26px -6px rgba(0,0,0,0.45), 0 0 0 14px rgba(37,211,102,0);}
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .float-wa{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* mobile nav */
+  .burger{display:flex; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:6px;}
+  @media(min-width:900px){.burger{display:none;}}
+  .burger span{width:22px; height:2px; background:var(--white);}
+  .mobile-nav{
+    display:none; flex-direction:column; gap:2px;
+    background:var(--ink-soft); border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{padding:16px 24px; color:rgba(255,255,255,0.85); font-size:15px; border-bottom:1px solid rgba(255,255,255,0.06);}
+
+  ::selection{background:var(--red); color:var(--white);}
+  :focus-visible{outline:2px solid var(--flame); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="headbar">
+    <div class="logo">
+      <div class="logo-mark">N</div>
+      <div class="logo-text">NILDO <span>GÁS</span></div>
+    </div>
+    <nav>
+      <a href="#precos">Preços</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="head-cta" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm0 18.19h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25 2.2 0 4.28.86 5.83 2.42a8.18 8.18 0 0 1 2.42 5.84c0 4.55-3.71 8.22-8.26 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+      WhatsApp
+    </a>
+    <button class="burger" aria-label="Abrir menu" id="burgerBtn"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#precos">Preços</a>
+    <a href="#como-pedir">Como pedir</a>
+    <a href="#localizacao">Localização</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Distribuidora local de gás de cozinha</div>
+    <h1>NILDO GÁS — GÁS DE COZINHA COM<br class="hide-sm"> PREÇO <em>JUSTO</em> E ENTREGA RÁPIDA</h1>
+    <p class="sub">Peça seu gás de forma rápida, segura e fácil. Consulte nosso preço e faça seu pedido pelo WhatsApp.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.%20Poderia%20me%20informar%20sobre%20a%20entrega%3F">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm0 18.19h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.26-8.25 2.2 0 4.28.86 5.83 2.42a8.18 8.18 0 0 1 2.42 5.84c0 4.55-3.71 8.22-8.26 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+        Pedir pelo WhatsApp
+      </a>
+      <a class="btn btn-outline" href="#precos">Ver preços</a>
+    </div>
+  </div>
+  <div class="hazard" style="position:absolute; bottom:0; left:0; right:0;"></div>
+</section>
+
+<!-- PRICES -->
+<section class="sec prices" id="precos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Tabela de preços</div>
+      <h2>Nossos Preços</h2>
+      <p class="lead">Três formas simples de receber o seu gás. Você escolhe a que for mais prática — sem taxas escondidas, sem surpresa.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="tag-card reveal">
+        <div class="tag-label">Opção 01</div>
+        <div class="tag-name">Buscar na portaria</div>
+        <div class="tag-price">R$ 105<small>,00</small></div>
+        <p class="tag-desc">Valor para retirada do gás na portaria.</p>
+        <a class="tag-btn" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20retirar%20um%20g%C3%A1s%20na%20portaria%20pelo%20valor%20de%20R%24%20105.%20Gostaria%20de%20saber%20a%20disponibilidade.">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+          Quero esse valor
+        </a>
+      </div>
+
+      <div class="tag-card featured reveal">
+        <div class="tag-badge">Mais pedido</div>
+        <div class="tag-label">Opção 02</div>
+        <div class="tag-name">Entrega + à vista</div>
+        <div class="tag-price">R$ 110<small>,00</small></div>
+        <p class="tag-desc">Receba o gás no endereço e pague à vista.</p>
+        <a class="tag-btn" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20com%20entrega%20e%20pagamento%20%C3%A0%20vista%20por%20R%24%20110.">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+          Pedir agora
+        </a>
+      </div>
+
+      <div class="tag-card reveal">
+        <div class="tag-label">Opção 03</div>
+        <div class="tag-name">Entrega + cartão</div>
+        <div class="tag-price">R$ 115<small>,00</small></div>
+        <p class="tag-desc">Receba o gás no endereço e pague no cartão.</p>
+        <a class="tag-btn" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20com%20entrega%20e%20pagamento%20no%20cart%C3%A3o%20por%20R%24%20115.">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+          Pedir no cartão
+        </a>
+      </div>
+    </div>
+    <p class="price-note">R$ 105 RETIRADA NA PORTARIA · R$ 110 ENTREGA À VISTA · R$ 115 ENTREGA NO CARTÃO</p>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- WHY -->
+<section class="sec why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Diferenciais</div>
+      <h2>Por que escolher a Nildo Gás?</h2>
+      <p class="lead">Uma empresa local pensada para resolver o seu problema com rapidez, transparência e segurança.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <h3>Entrega rápida</h3>
+        <p>Receba seu gás sem complicação.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 3-1 4-1 6a3 3 0 1 0 6 0c0-1 0-2-1-3 2 1 4 4 4 7a8 8 0 1 1-16 0c0-4 3-6 3-6s1 1 1 3c0-3 2-5 4-7Z"/></svg></div>
+        <h3>Gás de qualidade</h3>
+        <p>Produto adequado para o uso doméstico.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-1.9-2.2-3.5-5-3.5S7 4.6 7 6.5 9.2 10 12 10s5 1.6 5 3.5-2.2 3.5-5 3.5-5-1.6-5-3.5"/></svg></div>
+        <h3>Preço transparente</h3>
+        <p>Você sabe exatamente quanto vai pagar antes de fazer o pedido.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Pedido pelo WhatsApp</h3>
+        <p>Faça seu pedido de maneira rápida e prática.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>Pagamento no cartão</h3>
+        <p>Opção de pagamento no cartão por R$ 115 na entrega.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-1a4 4 0 0 0-3-3.87M9 20H4v-1a4 4 0 0 1 3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm7 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></div>
+        <h3>Atendimento próximo</h3>
+        <p>Atendimento profissional e direto com a empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="sec how" id="como-pedir">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Passo a passo</div>
+      <h2>Como pedir</h2>
+      <p class="lead">Em três passos simples o seu gás está a caminho.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Faça seu pedido</h3>
+        <p>Clique no botão do WhatsApp e envie sua solicitação.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Informe seu endereço</h3>
+        <p>Envie o endereço onde deseja receber o gás.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Receba seu gás</h3>
+        <p>A Nildo Gás realiza a entrega conforme disponibilidade e condições informadas.</p>
+      </div>
+    </div>
+    <div class="how-cta reveal">
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+        Pedir gás pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="sec loc" id="localizacao">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Onde estamos</div>
+      <h2>Localização</h2>
+      <p class="lead">Venha nos visitar ou peça sua entrega diretamente pelo WhatsApp.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="tag-label">Endereço</div>
+        <div class="loc-addr">Rua Castro Alves, 517<br>Centro</div>
+        <div class="loc-ref">Ponto de referência: em frente ao Bella Massa</div>
+        <div class="hours-block">
+          <div class="tag-label">Horário de funcionamento</div>
+          <div class="hours-row"><span>Segunda a sábado</span><span class="mono">7h às 19h</span></div>
+          <div class="hours-row"><span>Domingo</span><span class="mono">8h às 13h</span></div>
+        </div>
+        <a class="btn btn-primary" style="width:100%; justify-content:center;" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Castro%20Alves%2C%20517%2C%20Centro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Como chegar
+        </a>
+      </div>
+      <div class="loc-map-wrap reveal">
+        <iframe src="https://www.google.com/maps?q=Rua+Castro+Alves,+517,+Centro&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa - Rua Castro Alves, 517, Centro"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="wrap reveal">
+    <h2>Precisou de gás?<br>Fale com a Nildo Gás.</h2>
+    <p>Tenha praticidade para pedir seu gás e escolha a melhor opção para você: retirada na portaria, entrega com pagamento à vista ou pagamento no cartão.</p>
+    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+      Fazer pedido pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Seu gás acabou?<br>Resolva agora. 🔥</h2>
+    <p>Entre em contato com a Nildo Gás pelo WhatsApp e faça seu pedido.</p>
+    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+      Pedir gás agora
+    </a>
+    <div class="final-num">WhatsApp: +55 75 98110-1080</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo-text">NILDO <span style="color:var(--red)">GÁS</span></div>
+        <p>Gás de cozinha com praticidade, preço justo e atendimento profissional.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a target="_blank" rel="noopener" href="https://wa.me/5575981101080">WhatsApp: (75) 98110-1080</a>
+        <a href="#localizacao">Rua Castro Alves, 517 — Centro</a>
+        <a href="#localizacao">Em frente ao Bella Massa</a>
+        <a href="#localizacao" style="margin-top:6px;">Seg a sáb: 7h às 19h · Dom: 8h às 13h</a>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#topo">Início</a>
+        <a href="#precos">Preços</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#localizacao">Localização</a>
+        <a target="_blank" rel="noopener" href="https://wa.me/5575981101080">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Nildo Gás. Todos os direitos reservados. — NILDO GÁS: PEDIU, FACILITOU.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp" href="https://wa.me/5575981101080?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20g%C3%A1s%20na%20Nildo%20G%C3%A1s.">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.54 2 12.04 2Zm4.52 14.03c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.72 4.29 3.81.6.26 1.07.42 1.43.53.6.19 1.15.17 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+</a>
+
+<script>
+  // mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const mnav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mnav.classList.toggle('open'));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mnav.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
